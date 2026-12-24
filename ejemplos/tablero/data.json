@@ -1,0 +1,225 @@
+{
+  "generado": "2026-12-24T20:27:53+00:00",
+  "fechas": {
+    "2026-04-16": {
+      "kpis": {
+        "total": 138,
+        "contestadas": 124,
+        "abandonadas": 14,
+        "abandono_pct": 10.1,
+        "aht_seg": 249,
+        "sla_pct": 83.7
+      },
+      "intervalos": [
+        {
+          "fecha": "2026-04-16",
+          "intervalo": "09:00-09:15",
+          "cola": "Reservaciones-Voice",
+          "total": 40.0,
+          "contestadas": 36.0,
+          "aht": 240.0,
+          "abandonadas": 4.0,
+          "backlog": 0.0,
+          "tiempo_cola": 18.0,
+          "agentes": 7.0,
+          "sla": 88.0
+        },
+        {
+          "fecha": "2026-04-16",
+          "intervalo": "09:15-09:30",
+          "cola": "Reservaciones-Voice",
+          "total": 46.0,
+          "contestadas": 41.0,
+          "aht": 250.0,
+          "abandonadas": 5.0,
+          "backlog": 1.0,
+          "tiempo_cola": 22.0,
+          "agentes": 7.0,
+          "sla": 84.0
+        },
+        {
+          "fecha": "2026-04-16",
+          "intervalo": "09:30-09:45",
+          "cola": "Reservaciones-Voice",
+          "total": 52.0,
+          "contestadas": 47.0,
+          "aht": 255.0,
+          "abandonadas": 5.0,
+          "backlog": 2.0,
+          "tiempo_cola": 25.0,
+          "agentes": 7.0,
+          "sla": 80.0
+        }
+      ]
+    },
+    "2026-04-23": {
+      "kpis": {
+        "total": 147,
+        "contestadas": 134,
+        "abandonadas": 13,
+        "abandono_pct": 8.8,
+        "aht_seg": 249,
+        "sla_pct": 84.9
+      },
+      "intervalos": [
+        {
+          "fecha": "2026-04-23",
+          "intervalo": "09:00-09:15",
+          "cola": "Reservaciones-Voice",
+          "total": 44.0,
+          "contestadas": 41.0,
+          "aht": 238.0,
+          "abandonadas": 3.0,
+          "backlog": 0.0,
+          "tiempo_cola": 15.0,
+          "agentes": 7.0,
+          "sla": 91.0
+        },
+        {
+          "fecha": "2026-04-23",
+          "intervalo": "09:15-09:30",
+          "cola": "Reservaciones-Voice",
+          "total": 48.0,
+          "contestadas": 43.0,
+          "aht": 246.0,
+          "abandonadas": 5.0,
+          "backlog": 1.0,
+          "tiempo_cola": 20.0,
+          "agentes": 7.0,
+          "sla": 86.0
+        },
+        {
+          "fecha": "2026-04-23",
+          "intervalo": "09:30-09:45",
+          "cola": "Reservaciones-Voice",
+          "total": 55.0,
+          "contestadas": 50.0,
+          "aht": 260.0,
+          "abandonadas": 5.0,
+          "backlog": 2.0,
+          "tiempo_cola": 28.0,
+          "agentes": 7.0,
+          "sla": 79.0
+        }
+      ]
+    },
+    "2026-04-30": {
+      "kpis": {
+        "total": 142,
+        "contestadas": 129,
+        "abandonadas": 13,
+        "abandono_pct": 9.2,
+        "aht_seg": 249,
+        "sla_pct": 85.0
+      },
+      "intervalos": [
+        {
+          "fecha": "2026-04-30",
+          "intervalo": "09:00-09:15",
+          "cola": "Reservaciones-Voice",
+          "total": 42.0,
+          "contestadas": 39.0,
+          "aht": 236.0,
+          "abandonadas": 3.0,
+          "backlog": 0.0,
+          "tiempo_cola": 16.0,
+          "agentes": 7.0,
+          "sla": 90.0
+        },
+        {
+          "fecha": "2026-04-30",
+          "intervalo": "09:15-09:30",
+          "cola": "Reservaciones-Voice",
+          "total": 47.0,
+          "contestadas": 42.0,
+          "aht": 252.0,
+          "abandonadas": 5.0,
+          "backlog": 1.0,
+          "tiempo_cola": 21.0,
+          "agentes": 7.0,
+          "sla": 85.0
+        },
+        {
+          "fecha": "2026-04-30",
+          "intervalo": "09:30-09:45",
+          "cola": "Reservaciones-Voice",
+          "total": 53.0,
+          "contestadas": 48.0,
+          "aht": 258.0,
+          "abandonadas": 5.0,
+          "backlog": 2.0,
+          "tiempo_cola": 26.0,
+          "agentes": 7.0,
+          "sla": 81.0
+        }
+      ]
+    },
+    "2026-05-07": {
+      "kpis": {
+        "total": 146,
+        "contestadas": 133,
+        "abandonadas": 13,
+        "abandono_pct": 8.9,
+        "aht_seg": 251,
+        "sla_pct": 84.6
+      },
+      "intervalos": [
+        {
+          "fecha": "2026-05-07",
+          "intervalo": "09:00-09:15",
+          "cola": "Reservaciones-Voice",
+          "total": 43.0,
+          "contestadas": 40.0,
+          "aht": 240.0,
+          "abandonadas": 3.0,
+          "backlog": 0.0,
+          "tiempo_cola": 17.0,
+          "agentes": 7.0,
+          "sla": 90.0
+        },
+        {
+          "fecha": "2026-05-07",
+          "intervalo": "09:15-09:30",
+          "cola": "Reservaciones-Voice",
+          "total": 49.0,
+          "contestadas": 44.0,
+          "aht": 250.0,
+          "abandonadas": 5.0,
+          "backlog": 1.0,
+          "tiempo_cola": 22.0,
+          "agentes": 7.0,
+          "sla": 85.0
+        },
+        {
+          "fecha": "2026-05-07",
+          "intervalo": "09:30-09:45",
+          "cola": "Reservaciones-Voice",
+          "total": 54.0,
+          "contestadas": 49.0,
+          "aht": 262.0,
+          "abandonadas": 5.0,
+          "backlog": 2.0,
+          "tiempo_cola": 27.0,
+          "agentes": 7.0,
+          "sla": 80.0
+        }
+      ]
+    }
+  },
+  "adherencia": [
+    {
+      "agente": "Ana Lopez",
+      "programados": 480,
+      "en_adherencia": 467,
+      "pct": 97.3,
+      "detalle": "descanso->trabajo: 5 min; trabajo->comida: 1 min; trabajo->descanso: 7 min"
+    },
+    {
+      "agente": "Luis Ramos",
+      "programados": 465,
+      "en_adherencia": 438,
+      "pct": 94.2,
+      "detalle": "descanso->trabajo: 5 min; trabajo->descanso: 20 min; trabajo->fuera: 2 min"
+    }
+  ]
+}

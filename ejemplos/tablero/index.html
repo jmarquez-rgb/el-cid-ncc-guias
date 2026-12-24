@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de atención</title>
+<style>
+  :root{--bg:#fff;--fg:#1c2b33;--mut:#5d6f78;--bd:#dde6ea;--card:#f5f8fa;--a:#1f6feb;--b:#d9534f;--ok:#1a9d5a;--warn:#e0a000}
+  @media (prefers-color-scheme:dark){:root{--bg:#10171b;--fg:#e5edf0;--mut:#9db0b8;--bd:#273339;--card:#18222700;--card:#182227;--a:#5b9bff;--b:#ff7a73;--ok:#43c985;--warn:#f0c040}}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif}
+  header{padding:16px;border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  h1{font-size:1.2rem;margin:0}.mut{color:var(--mut);font-size:.85rem}
+  main{max-width:1100px;margin:0 auto;padding:16px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
+  .kpi b{display:block;font-size:1.6rem}.kpi span{color:var(--mut);font-size:.8rem}
+  section{margin-top:24px}h2{font-size:1rem;margin:0 0 8px}
+  select{background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px}
+  table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}th{color:var(--mut)}
+  td.n,th.n{text-align:right}.chart{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;overflow-x:auto}
+  .pill{padding:1px 8px;border-radius:99px;color:#fff;font-size:.8rem}
+  .legend span{margin-right:14px;font-size:.8rem;color:var(--mut)}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Tablero de atención</h1><div class="mut" id="gen">Cargando…</div></div>
+  <label class="mut">Fecha <select id="fecha"></select></label>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <section><h2>Volumen por intervalo de 15 minutos</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--a)"></i>Recibidas</span><span><i class="sw" style="background:var(--b)"></i>Abandonadas</span></div>
+    <div class="chart" id="chart"></div></section>
+  <section><h2>Detalle por intervalo</h2><div id="tabla"></div></section>
+  <section><h2>Adherencia por agente</h2><div id="adh"></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null;
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  D=d;$('gen').textContent='Datos generados: '+new Date(d.generado).toLocaleString('es-MX');
+  const fs=Object.keys(d.fechas);$('fecha').innerHTML=fs.map(f=>`<option>${esc(f)}</option>`).join('');
+  $('fecha').value=fs[fs.length-1];$('fecha').onchange=draw;draw();
+}).catch(e=>{$('gen').textContent='No se pudo cargar data.json ('+e+'). Sirva la carpeta con un servidor web.'});
+function draw(){
+  const f=D.fechas[$('fecha').value],k=f.kpis;
+  $('kpis').innerHTML=[['Recibidas',k.total],['Contestadas',k.contestadas],['Abandono',k.abandono_pct+' %'],['AHT',k.aht_seg+' s'],['Nivel de servicio',k.sla_pct+' %']]
+    .map(([l,v])=>`<div class="kpi"><b>${esc(v)}</b><span>${l}</span></div>`).join('');
+  const rows=f.intervalos,max=Math.max(1,...rows.map(r=>r.total)),w=Math.max(480,rows.length*46),h=200,bw=26;
+  let svg=`<svg width="${w}" height="${h+30}" role="img" aria-label="Volumen por intervalo">`;
+  rows.forEach((r,i)=>{const x=10+i*46,th=r.total/max*h,ah=r.abandonadas/max*h;
+    svg+=`<rect x="${x}" y="${h-th}" width="${bw}" height="${th}" fill="var(--a)"><title>${esc(r.intervalo)}: ${r.total} recibidas, ${r.abandonadas} abandonadas</title></rect>`;
+    svg+=`<rect x="${x}" y="${h-ah}" width="${bw}" height="${ah}" fill="var(--b)"/>`;
+    svg+=`<text x="${x+bw/2}" y="${h+14}" font-size="9" text-anchor="middle" fill="var(--mut)">${esc(r.intervalo.slice(0,5))}</text>`;});
+  $('chart').innerHTML=svg+'</svg>';
+  $('tabla').innerHTML='<table><tr><th>Intervalo</th><th>Cola</th><th class="n">Recibidas</th><th class="n">Contestadas</th><th class="n">Abandonadas</th><th class="n">AHT (s)</th><th class="n">Nivel serv. %</th></tr>'+
+    rows.map(r=>`<tr><td>${esc(r.intervalo)}</td><td>${esc(r.cola)}</td><td class="n">${r.total}</td><td class="n">${r.contestadas}</td><td class="n">${r.abandonadas}</td><td class="n">${Math.round(r.aht)}</td><td class="n">${r.sla}</td></tr>`).join('')+'</table>';
+  $('adh').innerHTML=D.adherencia.length?'<table><tr><th>Agente</th><th class="n">Min. programados</th><th class="n">Adherencia</th><th>Fuera de adherencia</th></tr>'+
+    D.adherencia.map(a=>{const c=a.pct>=95?'var(--ok)':a.pct>=90?'var(--warn)':'var(--b)';
+      return `<tr><td>${esc(a.agente)}</td><td class="n">${a.programados}</td><td class="n"><span class="pill" style="background:${c}">${a.pct}%</span></td><td>${esc(a.detalle)}</td></tr>`}).join('')+'</table>':'<p class="mut">Sin datos de adherencia.</p>';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# PLANTILLA de GitHub Actions: genera data.json cada 15 minutos.
+# Colóquela en .github/workflows/refrescar.yml de su repositorio PRIVADO.
+#
+# IMPORTANTE
+#  - El token de NCC va en Settings > Secrets and variables > Actions (NCC_TOKEN, NCC_CLUSTER).
+#    Nunca lo escriba en este archivo.
+#  - Despliegue el resultado a su hospedaje protegido con inicio de sesión corporativo.
+#    No publique datos reales en un GitHub Pages público.
+#  - El paso "Obtener datos" depende de cómo reciban los CSV (correo, File Server, SFTP, S3, API).
+#    Adáptelo a su fuente. Aquí queda como marcador de posición.
+name: refrescar-tablero
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  refrescar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Obtener datos (ADAPTAR a su fuente)
+        env:
+          NCC_TOKEN: ${{ secrets.NCC_TOKEN }}
+          NCC_CLUSTER: ${{ secrets.NCC_CLUSTER }}
+        run: |
+          # Ejemplo: descargar los CSV a ./entrada/cola.csv y ./entrada/estados.csv
+          # (desde S3, SFTP, un endpoint interno, etc.).
+          mkdir -p entrada
+          echo "TODO: descargar CSV de NCC"
+
+      - name: Calcular adherencia
+        run: |
+          python3 ejemplos/scripts/adherencia.py \
+            --rth entrada/estados.csv --horario entrada/horario.csv \
+            --mapa ejemplos/datos/mapa_estados_ejemplo.csv > entrada/adherencia.csv
+
+      - name: Construir data.json
+        run: |
+          python3 ejemplos/tablero/construir_datos.py \
+            --cola entrada/cola.csv --adherencia entrada/adherencia.csv \
+            --salida ejemplos/tablero/data.json
+
+      - name: Desplegar (ADAPTAR a su hospedaje protegido)
+        run: |
+          echo "TODO: publicar ejemplos/tablero/ en Azure Static Web Apps / S3+CloudFront / Cloud Run / etc."

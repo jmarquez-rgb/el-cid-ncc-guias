@@ -1,0 +1,7 @@
+panel,nombre_del_campo,etiqueta_en_pantalla,tipo,obligatorio,ejemplo,notas
+Datos del huésped,ec_nombre,Nombre,texto,si,María Pérez,[AJUSTAR]
+Datos del huésped,ec_membresia,Número de membresía,texto,si,12345,[AJUSTAR]
+Reservación,ec_propiedad,Propiedad,lista,si,Mazatlán,Opciones: Mazatlán / Riviera Maya / Cozumel [AJUSTAR]
+Reservación,ec_llegada,Fecha de llegada,fecha,si,2027-03-10,[AJUSTAR]
+Reservación,ec_noches,Noches,número,si,5,[AJUSTAR]
+Cierre,ec_comentarios,Comentarios,texto largo,no,,[AJUSTAR]
